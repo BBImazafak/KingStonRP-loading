@@ -1,1 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Mafia RP</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b0b0b;
+            color: #ffffff;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .screen {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.04), transparent 45%),
+                linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.88)
+                );
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            width: min(850px, 90%);
+            text-align: center;
+        }
+
+        .small-title {
+            text-transform: uppercase;
+            letter-spacing: 0.45em;
+            font-size: 14px;
+            opacity: 0.55;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(48px, 8vw, 100px);
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            font-size: 18px;
+            letter-spacing: 0.3em;
+            opacity: 0.65;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            margin: 45px auto 25px;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .status {
+            font-size: 15px;
+            letter-spacing: 0.08em;
+            opacity: 0.8;
+            margin-bottom: 12px;
+        }
+
+        .bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 35%;
+            height: 100%;
+            background: #ffffff;
+            animation: loading 2s infinite ease-in-out;
+        }
+
+        @keyframes loading {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            50% {
+                transform: translateX(170%);
+            }
+
+            100% {
+                transform: translateX(300%);
+            }
+        }
+
+        .info {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin-top: 25px;
+            font-size: 13px;
+            opacity: 0.55;
+        }
+
+        .value {
+            opacity: 1;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="screen">
+        <div class="overlay"></div>
+
+        <div class="content">
+            <div class="small-title">
+                Welcome to
+            </div>
+
+            <h1>MAFIA RP</h1>
+
+            <div class="subtitle">
+                Kingston
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="status" id="status">
+                Connecting to server...
+            </div>
+
+            <div class="bar">
+                <div class="progress"></div>
+            </div>
+
+            <div class="info">
+                <div>
+                    MAP:
+                    <span class="value" id="map">Loading...</span>
+                </div>
+
+                <div>
+                    SERVER:
+                    <span class="value" id="server">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let serverName = "Mafia RP";
+        let mapName = "Unknown";
+
+        function GameDetails(
+            servername,
+            serverurl,
+            mapname,
+            maxplayers,
+            steamid,
+            gamemode
+        ) {
+            serverName = servername || "Mafia RP";
+            mapName = mapname || "Unknown";
+
+            document.getElementById("server").textContent = serverName;
+            document.getElementById("map").textContent = mapName;
+        }
+
+        function SetFilesTotal(total) {
+            document.getElementById("status").textContent =
+                "Preparing files...";
+        }
+
+        function SetFilesNeeded(needed) {
+            document.getElementById("status").textContent =
+                "Downloading server files...";
+        }
+
+        function DownloadingFile(fileName) {
+            document.getElementById("status").textContent =
+                "Downloading: " + fileName;
+        }
+
+        function SetStatusChanged(status) {
+            document.getElementById("status").textContent =
+                status || "Loading...";
+        }
+    </script>
+</body>
+</html>
